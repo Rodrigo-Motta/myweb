@@ -4,71 +4,86 @@ import { Menu, X } from 'lucide-react';
 
 const Navigation = () => {
   const location = useLocation();
-  
+
   const navItems = [
-    { name: 'Projects', path: '/projects' },
     { name: 'Blog', path: '/blog' },
-    { name: 'Publication', path: '/publication' },
-    { name: 'Conferences & Talks', path: '/conferences' },
-    { name: 'About', path: '/about' }  ];
+    { name: 'Publications', path: '/publication' },
+    { name: 'Conferences', path: '/conferences' },
+    { name: 'Side Projects', path: '/projects' },
+    { name: 'About', path: '/about' },
+  ];
 
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
-    // Close mobile menu on route change
     setMobileOpen(false);
   }, [location.pathname]);
 
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 12);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
   return (
-    <nav className="fixed top-0 left-0 right-0 z-50 bg-white/90 backdrop-blur-sm" aria-label="Primary">
+    <nav
+      className={`fixed top-0 left-0 right-0 z-50 bg-paper/85 backdrop-blur-md transition-[border-color] duration-300 border-b ${
+        scrolled || mobileOpen ? 'border-border/80' : 'border-transparent'
+      }`}
+      aria-label="Primary"
+    >
       <div className="relative">
-        <div className="max-w-4xl mx-auto px-4 md:px-8 py-3 md:py-6">
-          <div className="flex items-center justify-between gap-3">
-            <Link
-              to="/"
-              className="font-serif font-semibold text-base md:text-lg text-gray-900 hover:text-gray-600 transition-colors truncate max-w-[60vw] md:max-w-none"
-            >
-              Rodrigo da Motta Cabral-Carvalho
-            </Link>
+        <div className="max-w-5xl mx-auto px-6 md:px-8 h-16 flex items-center justify-between gap-4">
+          <Link
+            to="/"
+            className="font-serif font-medium text-[17px] md:text-lg tracking-[-0.01em] text-ink hover:text-ink-muted transition-colors truncate max-w-[70vw] md:max-w-none"
+          >
+            Rodrigo da Motta Cabral-Carvalho
+          </Link>
 
-            {/* Desktop nav */}
-            <div className="hidden md:flex space-x-8">
-              {navItems.map((item) => {
-                const isActive = location.pathname === item.path;
-                return (
-                  <Link
-                    key={item.name}
-                    to={item.path}
-                    aria-current={isActive ? 'page' : undefined}
-                    className={`font-serif font-semibold transition-colors ${
-                      isActive
-                        ? 'text-gray-900 border-b border-gray-900'
-                        : 'text-gray-600 hover:text-gray-900'
-                    }`}
-                  >
-                    {item.name}
-                  </Link>
-                );
-              })}
-            </div>
-
-            {/* Mobile toggle */}
-            <button
-              type="button"
-              className="md:hidden inline-flex items-center justify-center w-9 h-9 rounded-md text-gray-700 hover:text-gray-900 hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-blue-500"
-              aria-controls="primary-mobile-menu"
-              aria-expanded={mobileOpen}
-              onClick={() => setMobileOpen((v) => !v)}
-            >
-              {mobileOpen ? <X size={18} /> : <Menu size={18} />}
-            </button>
+          {/* Desktop nav */}
+          <div className="hidden md:flex items-center gap-7">
+            {navItems.map((item) => {
+              const isActive = location.pathname === item.path;
+              return (
+                <Link
+                  key={item.name}
+                  to={item.path}
+                  aria-current={isActive ? 'page' : undefined}
+                  className={`relative py-1 text-[13px] tracking-[0.01em] transition-colors ${
+                    isActive
+                      ? 'text-ink font-medium after:absolute after:left-0 after:right-0 after:-bottom-[1px] after:h-[1.5px] after:bg-ink'
+                      : 'text-ink-muted hover:text-ink'
+                  }`}
+                >
+                  {item.name}
+                </Link>
+              );
+            })}
           </div>
+
+          {/* Mobile toggle */}
+          <button
+            type="button"
+            className="md:hidden inline-flex items-center justify-center w-9 h-9 rounded-lg text-ink-muted hover:text-ink hover:bg-subtle transition-colors focus:outline-none focus:ring-2 focus:ring-ink/20"
+            aria-controls="primary-mobile-menu"
+            aria-expanded={mobileOpen}
+            aria-label="Toggle navigation menu"
+            onClick={() => setMobileOpen((v) => !v)}
+          >
+            {mobileOpen ? <X size={18} /> : <Menu size={18} />}
+          </button>
         </div>
 
         {/* Mobile menu panel */}
         {mobileOpen && (
-          <div id="primary-mobile-menu" className="md:hidden border-t border-gray-200 bg-white shadow-sm">
-            <div className="max-w-4xl mx-auto px-4 py-3">
+          <div
+            id="primary-mobile-menu"
+            className="md:hidden border-t border-border/80 bg-paper/95 backdrop-blur-md"
+          >
+            <div className="max-w-5xl mx-auto px-6 py-4">
               <div className="flex flex-col gap-3">
                 {navItems.map((item) => {
                   const isActive = location.pathname === item.path;
@@ -77,8 +92,8 @@ const Navigation = () => {
                       key={item.name}
                       to={item.path}
                       aria-current={isActive ? 'page' : undefined}
-                      className={`font-serif font-semibold transition-colors ${
-                        isActive ? 'text-gray-900' : 'text-gray-600 hover:text-gray-900'
+                      className={`text-sm py-1 transition-colors ${
+                        isActive ? 'text-ink font-medium' : 'text-ink-muted hover:text-ink'
                       }`}
                     >
                       {item.name}
