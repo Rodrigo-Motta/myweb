@@ -1,22 +1,22 @@
-import Navigation from '../components/Navigation';
 import { useEffect, useState } from 'react';
+import { ArrowUpRight } from 'lucide-react';
+import Navigation from '../components/Navigation';
+import Footer from '../components/Footer';
 import { fetchOgImage } from '@/utils/fetchOg';
 
 const FALLBACK_PLACEHOLDER =
   'data:image/svg+xml,' +
   encodeURIComponent(
-    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300"><defs><linearGradient id="g" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#f5f5f5" offset="0"/><stop stop-color="#e7e7e7" offset="1"/></linearGradient></defs><rect width="400" height="300" fill="url(#g)"/><text x="200" y="160" fill="#9ca3af" font-family="serif" font-size="32" text-anchor="middle">No preview</text></svg>',
+    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300"><rect width="400" height="300" fill="#F3F1EC"/><text x="200" y="158" fill="#8A847C" font-family="Georgia, serif" font-size="22" text-anchor="middle">Article</text></svg>',
   );
 
 const buildThumbnail = (url: string) => {
   try {
-    const { hostname } = new URL(url);
-
     return {
       primary: `https://v1.screenshot.11ty.dev/${encodeURIComponent(url)}/opengraph/`,
       fallback: FALLBACK_PLACEHOLDER,
     };
-  } catch (error) {
+  } catch {
     return {
       primary: FALLBACK_PLACEHOLDER,
       fallback: FALLBACK_PLACEHOLDER,
@@ -27,18 +27,18 @@ const buildThumbnail = (url: string) => {
 const Blog = () => {
   const [ogMap, setOgMap] = useState<Record<string, string | null>>({});
   const rawPosts = [
-        {
+    {
       id: 16,
       title: 'From My Dissertation to a Research Map using Semantic Embeddings',
       excerpt:
-        'After completing my dissertation, I couldn\'t shake the idea of visualizing it within a research landscape — an interdisciplinary map spanning AI research, Neuroscience, Psychedelic Science, and Complex Systems using semantic embeddings.',
+        "After completing my dissertation, I couldn't shake the idea of visualizing it within a research landscape — an interdisciplinary map spanning AI research, Neuroscience, Psychedelic Science, and Complex Systems using semantic embeddings.",
       date: '2025-07-08',
       readTime: '7 min read',
       tags: ['AI', 'Embeddings', 'Complex Systems', 'Research'],
       url: 'https://medium.com/@rodrigodamottacc/mapping-a-research-landscape-with-semantic-embeddings-7e13c44ce1e8',
       featured: false,
     },
-        {
+    {
       id: 15,
       title:
         'Brazilian AI Researcher From CloudWalk Unveils Multi-Agent Marketplace Simulation at Stanford',
@@ -50,11 +50,11 @@ const Blog = () => {
       url: 'https://www.cloudwalk.io/newsroom/brazilian-ai-researcher-from-cloudwalk-unveils-multi-agent-marketplace-simulation-at-stanford-pioneering-the-future-of-autonomous-digital-commerce',
       featured: true,
     },
-        {
+    {
       id: 14,
-      title: 'RAG, TOOL-CALLING, AND THE FIGHT AGAINST HALLUCINATIONS',
+      title: 'RAG, Tool-Calling, and the Fight Against Hallucinations',
       excerpt:
-        'This article serves as a survey and futuristic perspective on trustworthy AI anchored on knowledge retrieval',
+        'This article serves as a survey and futuristic perspective on trustworthy AI anchored on knowledge retrieval.',
       date: '2025-11-06',
       readTime: '8 min read',
       tags: ['AI', 'RAG', 'Tool-calling', 'Trustworthy AI'],
@@ -63,14 +63,13 @@ const Blog = () => {
     },
     {
       id: 13,
-      title: 'FIRST TOKEN BIAS: TRANSFORMERS AS GRAPHS',
+      title: 'First Token Bias: Transformers as Graphs',
       excerpt:
-        'Recent investigations suggest why Transformers don’t treat all tokens equally, routing favors at the start of the sequence',
+        'Recent investigations suggest why Transformers don’t treat all tokens equally, routing favors at the start of the sequence.',
       date: '2025-08-19',
       readTime: '5 min read',
       tags: ['AI', 'Transformers', 'Deep Learning'],
-      url:
-        'https://www.cloudwalk.io/ai/first-token-bias-transformers-as-graphs',
+      url: 'https://www.cloudwalk.io/ai/first-token-bias-transformers-as-graphs',
       featured: false,
     },
     {
@@ -78,12 +77,11 @@ const Blog = () => {
       title:
         'The Emerging Spirituality of Artificial Intelligence? From Kurzweil to Claude, Language Quietus and Psychedelic Reports',
       excerpt:
-        "CW's researcher-in-residence discuss \u201cemergent spirituality\u201d on AI models, as well as the ethical implications for development and alignment",
+        "CW's researcher-in-residence discusses “emergent spirituality” on AI models, as well as the ethical implications for development and alignment.",
       date: '2025-06-05',
       readTime: '7 min read',
       tags: ['AI', 'Science', 'Futurism'],
-      url:
-        'https://www.cloudwalk.io/ai/the-emerging-spirituality-of-artificial-intelligence-from-kurzweil-to-claude-language-quietus-and-psychedelic-reports',
+      url: 'https://www.cloudwalk.io/ai/the-emerging-spirituality-of-artificial-intelligence-from-kurzweil-to-claude-language-quietus-and-psychedelic-reports',
       featured: false,
     },
     {
@@ -95,8 +93,7 @@ const Blog = () => {
       date: '2025-05-08',
       readTime: '6 min read',
       tags: ['Data Science', 'Podcast', 'RPG'],
-      url:
-        'https://medium.com/@rodrigodamottacc/a-ci%C3%AAncia-de-dados-dos-dados-de-dados-do-nerdcast-de-rpg-o-dado-%C3%A9-realmente-justo-d41e8e0eaeb3',
+      url: 'https://medium.com/@rodrigodamottacc/a-ci%C3%AAncia-de-dados-dos-dados-de-dados-do-nerdcast-de-rpg-o-dado-%C3%A9-realmente-justo-d41e8e0eaeb3',
       featured: false,
     },
     {
@@ -107,33 +104,30 @@ const Blog = () => {
       date: '2024-06-05',
       readTime: '12 min read',
       tags: ['Physics', 'Simulation', 'Audio'],
-      url:
-        'https://medium.com/@rodrigodamottacc/simulating-vibrations-the-advanced-physics-behind-drums-and-speakers-b350f6fb1362',
+      url: 'https://medium.com/@rodrigodamottacc/simulating-vibrations-the-advanced-physics-behind-drums-and-speakers-b350f6fb1362',
       featured: false,
     },
     {
       id: 4,
       title:
-        'Using Pre-Trained Transformers for Semantic Analysis of Self-Report measures in Psychology: A tutorial',
+        'Using Pre-Trained Transformers for Semantic Analysis of Self-Report Measures in Psychology: A Tutorial',
       excerpt:
         'In our recently published paper we reviewed self-report scales for subjective time and evaluated their semantic similarities using transformer models.',
       date: '2024-05-01',
       readTime: '6 min read',
       tags: ['AI', 'LLMs', 'Psychology'],
-      url:
-        'https://medium.com/@rodrigodamottacc/using-pre-trained-transformers-for-semantic-analysis-of-self-report-measures-in-psychology-a-fc412d5bbb5e',
+      url: 'https://medium.com/@rodrigodamottacc/using-pre-trained-transformers-for-semantic-analysis-of-self-report-measures-in-psychology-a-fc412d5bbb5e',
       featured: false,
     },
     {
       id: 5,
-      title: 'How I Organized a One-week University Course on Deep Learning',
+      title: 'How I Organized a One-Week University Course on Deep Learning',
       excerpt:
         'A hot topic in data science is how to teach it; this article details my experience organizing a 20-hour deep learning course at USP.',
       date: '2024-03-08',
       readTime: '8 min read',
       tags: ['AI', 'Education', 'Courses'],
-      url:
-        'https://medium.com/towards-artificial-intelligence/how-i-organized-a-one-week-university-course-on-deep-learning-3bf99432f31c',
+      url: 'https://medium.com/towards-artificial-intelligence/how-i-organized-a-one-week-university-course-on-deep-learning-3bf99432f31c',
       featured: false,
     },
     {
@@ -144,8 +138,7 @@ const Blog = () => {
       date: '2024-02-16',
       readTime: '8 min read',
       tags: ['AI', 'Deployment', 'Web'],
-      url:
-        'https://medium.com/towards-artificial-intelligence/from-a-deep-learning-model-to-a-web-application-4b289cb55452',
+      url: 'https://medium.com/towards-artificial-intelligence/from-a-deep-learning-model-to-a-web-application-4b289cb55452',
       featured: false,
     },
     {
@@ -156,8 +149,7 @@ const Blog = () => {
       date: '2024-01-10',
       readTime: '9 min read',
       tags: ['MRI', 'Quantum', 'Education'],
-      url:
-        'https://medium.com/@rodrigodamottacc/introduction-to-mri-forget-the-classical-explanations-lets-go-quantum-c2bc14273437',
+      url: 'https://medium.com/@rodrigodamottacc/introduction-to-mri-forget-the-classical-explanations-lets-go-quantum-c2bc14273437',
       featured: false,
     },
     {
@@ -168,8 +160,7 @@ const Blog = () => {
       date: '2023-12-13',
       readTime: '8 min read',
       tags: ['Data Science', 'Statistics'],
-      url:
-        'https://medium.com/data-science/solving-autocorrelation-problems-in-general-linear-model-on-a-real-world-application-0bd3eeda20a1',
+      url: 'https://medium.com/data-science/solving-autocorrelation-problems-in-general-linear-model-on-a-real-world-application-0bd3eeda20a1',
       featured: false,
     },
     {
@@ -181,8 +172,7 @@ const Blog = () => {
       date: '2023-10-23',
       readTime: '6 min read',
       tags: ['Data Science', 'Neuroscience'],
-      url:
-        'https://medium.com/data-science/the-power-of-independent-component-analysis-ica-on-real-world-applications-egg-example-48df336a1bd8',
+      url: 'https://medium.com/data-science/the-power-of-independent-component-analysis-ica-on-real-world-applications-egg-example-48df336a1bd8',
       featured: false,
     },
     {
@@ -193,8 +183,7 @@ const Blog = () => {
       date: '2023-08-31',
       readTime: '6 min read',
       tags: ['Time Series', 'Signal Processing'],
-      url:
-        'https://medium.com/data-science/how-does-the-uncertainty-principle-limit-time-series-analysis-c94c442ba953',
+      url: 'https://medium.com/data-science/how-does-the-uncertainty-principle-limit-time-series-analysis-c94c442ba953',
       featured: false,
     },
     {
@@ -205,8 +194,7 @@ const Blog = () => {
       date: '2023-04-26',
       readTime: '6 min read',
       tags: ['Unsupervised', 'Physics'],
-      url:
-        'https://medium.com/data-science/unsupervised-learning-meets-emergent-pattern-ae5948a714f1',
+      url: 'https://medium.com/data-science/unsupervised-learning-meets-emergent-pattern-ae5948a714f1',
       featured: false,
     },
     {
@@ -217,8 +205,7 @@ const Blog = () => {
       date: '2022-12-13',
       readTime: '7 min read',
       tags: ['Deep Learning', 'Information Theory'],
-      url:
-        'https://medium.com/data-science/neural-network-via-information-68af7f49b978',
+      url: 'https://medium.com/data-science/neural-network-via-information-68af7f49b978',
       featured: false,
     },
   ];
@@ -230,16 +217,15 @@ const Blog = () => {
     }))
     .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
 
-  const featuredPost = posts.find(post => post.featured);
-  const regularPosts = posts.filter(post => !post.featured);
+  const featuredPost = posts.find((post) => post.featured);
+  const regularPosts = posts.filter((post) => !post.featured);
 
-  // Fetch Open Graph images for each post URL once
   useEffect(() => {
     let cancelled = false;
     (async () => {
       try {
         const entries = await Promise.all(
-          rawPosts.map(async (p) => [p.url, await fetchOgImage(p.url)] as const)
+          rawPosts.map(async (p) => [p.url, await fetchOgImage(p.url)] as const),
         );
         if (!cancelled) {
           const next: Record<string, string | null> = {};
@@ -255,44 +241,49 @@ const Blog = () => {
     };
   }, []);
 
-  return (
-    <div className="min-h-screen bg-white">
-      <Navigation />
-      
-      <main className="pt-24 pb-16 px-6">
-        <div className="max-w-4xl mx-auto">
-          <div className="text-center mb-10">
-            <h1 className="text-3xl md:text-4xl font-bold text-gray-900 mb-3">
-              Blog
-            </h1>
-            <p className="text-lg text-gray-600 max-w-2xl mx-auto">
-              Where a personal projects, Data Science, Cognition, Neuroscience, AI, Physics, Education, and some entropy meet.
-            </p>
-          </div>
+  const formatDate = (dateStr: string) =>
+    new Date(dateStr).toLocaleDateString('en-US', {
+      year: 'numeric',
+      month: 'short',
+      day: 'numeric',
+    });
 
-          
+  return (
+    <div className="min-h-screen bg-paper flex flex-col">
+      <Navigation />
+
+      <main className="flex-1 pt-28 md:pt-36 pb-12 px-6 md:px-8 animate-fade-up">
+        <div className="max-w-5xl mx-auto">
+          <header className="mb-16 max-w-2xl">
+            <p className="text-[11px] font-medium uppercase tracking-[0.14em] text-ink-faint mb-3">
+              Essays &amp; Notes
+            </p>
+            <h1 className="font-serif font-medium text-3xl md:text-5xl text-ink mb-4 leading-[1.15]">
+              Writing
+            </h1>
+            <p className="font-serif text-lg md:text-[19px] text-ink-muted leading-relaxed">
+              Where personal projects, data science, cognition, neuroscience, AI, physics, education, and a bit of entropy meet.
+            </p>
+          </header>
 
           {/* Featured Post */}
           {featuredPost && (
-            <div className="mb-6">
-              <div className="bg-gradient-to-r from-blue-50 to-purple-50 rounded-lg p-1 md:p-1.5">
-                <div className="flex items-center mb-1 px-2 pt-1">
-                  <span className="bg-blue-600 text-white px-2 py-0.5 rounded-full text-[10px] font-medium">
-                    Featured
-                  </span>
-                </div>
-
+            <section className="mb-14">
+              <h2 className="text-xs font-medium uppercase tracking-[0.08em] text-ink-faint mb-4">
+                Featured
+              </h2>
+              <article className="card-minimal overflow-hidden">
                 <a
                   href={featuredPost.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex group p-2 gap-3"
+                  className="group grid md:grid-cols-12"
                 >
-                  <div className="w-32 sm:w-40 md:w-48 flex-shrink-0 aspect-[3/2] overflow-hidden rounded-md bg-gray-100">
+                  <div className="md:col-span-5 aspect-[16/10] md:aspect-auto overflow-hidden bg-subtle border-b md:border-b-0 md:border-r border-border/70">
                     <img
                       src={ogMap[featuredPost.url] || featuredPost.primary}
                       alt={`Thumbnail for ${featuredPost.title}`}
-                      className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+                      className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-105"
                       loading="lazy"
                       data-fallback-applied="false"
                       onError={(event) => {
@@ -306,105 +297,114 @@ const Blog = () => {
                       }}
                     />
                   </div>
-                  <div className="flex-1 min-w-0">
-                    <h2 className="text-sm md:text-base font-bold text-gray-900 mb-1 group-hover:text-blue-600 transition-colors leading-snug">
-                      {featuredPost.title}
-                    </h2>
-                    <p className="text-xs text-gray-600 mb-2 leading-relaxed line-clamp-2">
-                      {featuredPost.excerpt}
-                    </p>
-                    <div className="flex flex-wrap items-center gap-2 text-[11px] text-gray-500 mb-2">
-                      <time>
-                        {new Date(featuredPost.date).toLocaleDateString('en-US', { 
-                          year: 'numeric', 
-                          month: 'long', 
-                          day: 'numeric' 
-                        })}
-                      </time>
-                      <span>•</span>
-                      <span>{featuredPost.readTime}</span>
+                  <div className="md:col-span-7 p-6 md:p-7 flex flex-col justify-between">
+                    <div>
+                      <div className="flex items-center justify-between gap-2 text-xs text-ink-faint mb-3">
+                        <div className="flex items-center gap-2 tabular-nums">
+                          <time>{formatDate(featuredPost.date)}</time>
+                          <span>·</span>
+                          <span>{featuredPost.readTime}</span>
+                        </div>
+                        <ArrowUpRight
+                          size={15}
+                          className="text-ink-faint transition-all duration-200 group-hover:text-ink group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                        />
+                      </div>
+                      <h3 className="font-serif text-xl md:text-2xl text-ink leading-snug mb-3 group-hover:text-accent transition-colors">
+                        {featuredPost.title}
+                      </h3>
+                      <p className="text-sm text-ink-muted leading-relaxed mb-5">
+                        {featuredPost.excerpt}
+                      </p>
                     </div>
-                    <div className="flex flex-wrap gap-1">
+                    <div className="flex flex-wrap gap-1.5">
                       {featuredPost.tags.map((tag) => (
-                        <span key={tag} className="px-2 py-0.5 bg-white text-gray-700 text-[10px] rounded-full">
+                        <span
+                          key={tag}
+                          className="px-2.5 py-0.5 bg-subtle text-ink-muted text-[11px] rounded-full border border-border/60"
+                        >
                           {tag}
                         </span>
                       ))}
                     </div>
                   </div>
                 </a>
-              </div>
-            </div>
+              </article>
+            </section>
           )}
 
           {/* Regular Posts */}
-          <div className="space-y-6">
-            {regularPosts.map((post) => (
-              <article key={post.id} className="border-b border-gray-200 pb-6 last:border-b-0">
-                <div className="flex flex-col md:flex-row gap-4">
+          <section>
+            <h2 className="text-xs font-medium uppercase tracking-[0.08em] text-ink-faint mb-4">
+              Archive
+            </h2>
+            <div className="divide-y divide-border/80 border-t border-b border-border/80">
+              {regularPosts.map((post) => (
+                <article key={post.id} className="py-6">
                   <a
                     href={post.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="block md:w-44 aspect-[3/2] overflow-hidden rounded-xl flex-shrink-0"
+                    className="group flex flex-col sm:flex-row gap-5 items-start"
                   >
-                    <img
-                      src={ogMap[post.url] || post.primary}
-                      alt={`Thumbnail for ${post.title}`}
-                      className="h-full w-full object-cover transition-transform duration-300 hover:scale-105"
-                      loading="lazy"
-                      data-fallback-applied="false"
-                      onError={(event) => {
-                        const img = event.currentTarget;
-                        if (img.dataset.fallbackApplied === 'true') {
-                          img.src = FALLBACK_PLACEHOLDER;
-                        } else {
-                          img.dataset.fallbackApplied = 'true';
-                          img.src = post.fallback;
-                        }
-                      }}
-                    />
-                  </a>
-                  <div className="flex-1">
-                    <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between text-xs text-gray-500 mb-2 gap-2">
-                      <time>
-                        {new Date(post.date).toLocaleDateString('en-US', {
-                          year: 'numeric',
-                          month: 'long',
-                          day: 'numeric',
-                        })}
-                      </time>
-                      <span>{post.readTime}</span>
+                    <div className="w-full sm:w-44 aspect-[3/2] overflow-hidden rounded-lg border border-border/70 bg-subtle flex-shrink-0">
+                      <img
+                        src={ogMap[post.url] || post.primary}
+                        alt={`Thumbnail for ${post.title}`}
+                        className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-105"
+                        loading="lazy"
+                        data-fallback-applied="false"
+                        onError={(event) => {
+                          const img = event.currentTarget;
+                          if (img.dataset.fallbackApplied === 'true') {
+                            img.src = FALLBACK_PLACEHOLDER;
+                          } else {
+                            img.dataset.fallbackApplied = 'true';
+                            img.src = post.fallback;
+                          }
+                        }}
+                      />
                     </div>
+                    <div className="flex-1 min-w-0">
+                      <div className="flex items-center justify-between gap-2 text-xs text-ink-faint mb-1.5 tabular-nums">
+                        <div className="flex items-center gap-2">
+                          <time>{formatDate(post.date)}</time>
+                          <span>·</span>
+                          <span>{post.readTime}</span>
+                        </div>
+                        <ArrowUpRight
+                          size={14}
+                          className="text-ink-faint opacity-0 transition-all duration-200 group-hover:opacity-100 group-hover:text-ink group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                        />
+                      </div>
 
-                    <a
-                      href={post.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="block group"
-                    >
-                      <h2 className="text-lg md:text-xl font-bold text-gray-900 mb-1 group-hover:text-blue-600 transition-colors">
+                      <h3 className="font-serif text-[19px] text-ink leading-snug mb-1.5 group-hover:text-accent transition-colors">
                         {post.title}
-                      </h2>
-                      <p className="text-gray-600 mb-2 leading-relaxed text-sm">
+                      </h3>
+                      <p className="text-sm text-ink-muted leading-relaxed mb-3 line-clamp-2">
                         {post.excerpt}
                       </p>
-                    </a>
 
-                    <div className="flex flex-wrap gap-2">
-                      {post.tags.map((tag) => (
-                        <span key={tag} className="px-2 py-0.5 bg-gray-100 text-gray-700 text-[11px] rounded-full">
-                          {tag}
-                        </span>
-                      ))}
+                      <div className="flex flex-wrap gap-1.5">
+                        {post.tags.map((tag) => (
+                          <span
+                            key={tag}
+                            className="px-2.5 py-0.5 bg-subtle text-ink-muted text-[11px] rounded-full border border-border/60"
+                          >
+                            {tag}
+                          </span>
+                        ))}
+                      </div>
                     </div>
-                  </div>
-                </div>
-              </article>
-            ))}
-          </div>
+                  </a>
+                </article>
+              ))}
+            </div>
+          </section>
         </div>
       </main>
+
+      <Footer />
     </div>
   );
 };

@@ -1,4 +1,6 @@
+import { ArrowUpRight } from 'lucide-react';
 import Navigation from '../components/Navigation';
+import Footer from '../components/Footer';
 import { withBasePath } from '../utils/assetPath';
 
 type Project = {
@@ -43,7 +45,7 @@ const projects: Project[] = [
     id: 3,
     title: 'Do Machines Trip? Inducing Altered States in LLMs',
     description:
-      'Can we artificially induce an altered state of consciousness (ASC) — like those triggered by psychedelics such as LSD — within Large Language Models? By prompting and fine-tuning with psychedelic-oriented data (ASC questionnaires and Reddit trip reports), I aim to create a measurable shift in the model\'s internal processes and embedding representations. Drawing on the entropic brain hypothesis (increased entropy in neural activity as a biomarker of altered consciousness), I compare the LLM with resting-state fMRI of the brain under LSD and placebo — the first work to connect artificially induced altered states in AI to the entropic brain framework.',
+      "Can we artificially induce an altered state of consciousness (ASC) — like those triggered by psychedelics such as LSD — within Large Language Models? By prompting and fine-tuning with psychedelic-oriented data (ASC questionnaires and Reddit trip reports), I aim to create a measurable shift in the model's internal processes and embedding representations. Drawing on the entropic brain hypothesis (increased entropy in neural activity as a biomarker of altered consciousness), I compare the LLM with resting-state fMRI of the brain under LSD and placebo — the first work to connect artificially induced altered states in AI to the entropic brain framework.",
     tags: ['LLMs', 'Psychedelics', 'fMRI', 'Entropy'],
     status: 'Done',
     images: [withBasePath('cw_residency.jpeg')],
@@ -57,101 +59,131 @@ const projects: Project[] = [
   },
 ];
 
+const statusDotClass = (status: string) => {
+  const lower = status.toLowerCase();
+  if (lower.includes('production')) return 'bg-emerald-600/80';
+  if (lower.includes('ongoing')) return 'bg-amber-600/80';
+  return 'bg-ink-faint';
+};
+
 const Projects = () => {
   return (
-    <div className="min-h-screen bg-gray-50 font-serif">
+    <div className="min-h-screen bg-paper flex flex-col">
       <Navigation />
 
-      <main className="pt-24 md:pt-28 pb-16 px-6 md:px-8">
+      <main className="flex-1 pt-28 md:pt-36 pb-12 px-6 md:px-8 animate-fade-up">
         <div className="max-w-5xl mx-auto">
-          <h1 className="font-serif font-semibold text-4xl md:text-5xl text-gray-900 mb-4">
-            Projects
-          </h1>
-          <p className="font-serif text-lg text-gray-600 mb-10 max-w-2xl">
-            A few cool projects ongoing or already done.
-          </p>
+          <header className="mb-14 max-w-2xl">
+            <p className="text-[11px] font-medium uppercase tracking-[0.14em] text-ink-faint mb-3">
+              Selected Work
+            </p>
+            <h1 className="font-serif font-medium text-3xl md:text-5xl text-ink mb-4 leading-[1.15]">
+              Side Projects
+            </h1>
+            <p className="font-serif text-lg md:text-[19px] text-ink-muted leading-relaxed">
+              Applied and exploratory projects across robotics, autonomous multi-agent systems, and cognitive AI.
+            </p>
+          </header>
 
-          <div className="grid gap-6 md:grid-cols-2">
-            {projects.map((project) => (
+          <div className="divide-y divide-border/80 border-t border-b border-border/80">
+            {projects.map((project, index) => (
               <article
                 key={project.id}
-                className="flex flex-col rounded-lg border border-gray-200 bg-white shadow-sm overflow-hidden hover:shadow-md transition-shadow"
+                className="py-10 md:py-12 grid md:grid-cols-12 gap-7 md:gap-10 items-start group"
               >
-                {/* Image banner */}
+                {/* Visual showcase */}
                 {project.images && project.images.length > 0 && (
-                  <div className="w-full bg-gray-100 flex items-center justify-center overflow-hidden">
+                  <div className="md:col-span-5 rounded-xl border border-border/80 bg-surface p-2 overflow-hidden">
                     {project.images.length === 1 ? (
-                      <div className="w-full h-56">
+                      <div className="w-full aspect-[4/3] rounded-lg bg-subtle/70 flex items-center justify-center overflow-hidden">
                         <img
                           src={project.images[0]}
                           alt={project.imageAlt}
-                          className="h-full w-full object-contain"
+                          className="h-full w-full object-contain transition-transform duration-500 ease-out group-hover:scale-[1.02]"
                           loading="lazy"
                         />
                       </div>
                     ) : (
-                      <div className="flex w-full h-60 gap-1">
+                      <div className="grid grid-cols-2 gap-1.5 w-full aspect-[4/3] rounded-lg overflow-hidden">
                         {project.images.map((src, idx) => (
-                          <img
-                            key={idx}
-                            src={src}
-                            alt={project.imageAlt}
-                            className="h-full w-1/2 object-cover"
-                            loading="lazy"
-                          />
+                          <div key={idx} className="h-full w-full overflow-hidden bg-subtle">
+                            <img
+                              src={src}
+                              alt={project.imageAlt}
+                              className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+                              loading="lazy"
+                            />
+                          </div>
                         ))}
                       </div>
                     )}
                   </div>
                 )}
 
-                {/* Content */}
-                <div className="flex flex-col flex-1 p-5">
-                  <div className="flex items-start justify-between gap-3 mb-2">
-                    <h2 className="font-serif text-lg text-gray-900 leading-snug">
+                {/* Editorial Content */}
+                <div className="md:col-span-7 flex flex-col justify-between">
+                  <div>
+                    <div className="flex items-center justify-between gap-3 mb-3">
+                      <span className="font-serif text-xs text-ink-faint tabular-nums">
+                        0{index + 1}
+                      </span>
+                      <span className="inline-flex items-center gap-1.5 text-[11px] font-medium text-ink-muted">
+                        <span
+                          className={`w-1.5 h-1.5 rounded-full ${statusDotClass(project.status)}`}
+                        />
+                        {project.status}
+                      </span>
+                    </div>
+
+                    <h2 className="font-serif text-2xl md:text-[26px] text-ink leading-snug mb-3">
                       {project.title}
                     </h2>
-                    <span className="font-serif text-[11px] text-gray-500 whitespace-nowrap mt-1">
-                      {project.status}
-                    </span>
+
+                    <p className="text-sm text-ink-muted leading-[1.75] mb-5">
+                      {project.description}
+                    </p>
                   </div>
 
-                  <p className="font-serif text-gray-600 leading-relaxed text-sm mb-4">
-                    {project.description}
-                  </p>
-
-                  <div className="flex flex-wrap gap-2 mb-4">
-                    {project.tags.map((tag) => (
-                      <span
-                        key={tag}
-                        className="px-2 py-0.5 bg-gray-100 text-gray-700 text-[11px] rounded-full"
-                      >
-                        {tag}
-                      </span>
-                    ))}
-                  </div>
-
-                  {project.links && project.links.length > 0 && (
-                    <div className="mt-auto flex flex-col gap-1.5">
-                      {project.links.map((link) => (
-                        <a
-                          key={link.href}
-                          href={link.href}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="font-serif text-xs text-blue-600 underline break-words"
+                  <div className="flex flex-wrap items-center justify-between gap-4 pt-4 border-t border-border/60">
+                    <div className="flex flex-wrap gap-1.5">
+                      {project.tags.map((tag) => (
+                        <span
+                          key={tag}
+                          className="px-2.5 py-0.5 bg-subtle text-ink-muted text-[11px] rounded-full border border-border/60"
                         >
-                          {link.label}
-                        </a>
+                          {tag}
+                        </span>
                       ))}
                     </div>
-                  )}
+
+                    {project.links && project.links.length > 0 && (
+                      <div className="flex flex-wrap gap-4">
+                        {project.links.map((link) => (
+                          <a
+                            key={link.href}
+                            href={link.href}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="group/link inline-flex items-center gap-1 text-xs font-medium text-ink editorial-underline hover:text-accent"
+                          >
+                            <span>{link.label}</span>
+                            <ArrowUpRight
+                              size={13}
+                              className="flex-shrink-0 text-ink-faint transition-transform duration-200 group-hover/link:text-accent group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5"
+                            />
+                          </a>
+                        ))}
+                      </div>
+                    )}
+                  </div>
                 </div>
               </article>
             ))}
           </div>
         </div>
       </main>
+
+      <Footer />
     </div>
   );
 };
