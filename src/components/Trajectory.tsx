@@ -257,8 +257,7 @@ const Trajectory = () => {
               >
                 <div className="overflow-hidden">
                   <div className="pt-4 mt-3.5 border-t border-border/70 md:grid md:grid-cols-12 md:gap-5">
-                    <div className="md:col-span-3 text-[11px] text-ink-faint space-y-1 mb-2 md:mb-0">
-                      <p>{item.location}</p>
+                    <div className="md:col-span-3 text-[11px] text-ink-faint mb-2 md:mb-0">
                       {item.meta && (
                         <p className="font-medium text-accent">{item.meta}</p>
                       )}
@@ -268,7 +267,7 @@ const Trajectory = () => {
                       {item.subRoles &&
                         item.subRoles.map((sub) => (
                           <div key={sub.title}>
-                            <div className="flex flex-wrap items-baseline justify-between gap-2 mb-1.5">
+                            <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-0.5 sm:gap-2 mb-1.5">
                               <span className="text-xs font-medium text-ink">
                                 {sub.title}
                               </span>
