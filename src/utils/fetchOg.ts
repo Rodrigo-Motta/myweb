@@ -48,20 +48,23 @@ function parseOgFromHtml(html: string, baseUrl: string): string | null {
   }
 }
 
+export function getCachedOgImage(url: string): string | null {
+  const baked = bakedOgImages[url];
+  if (typeof baked === 'string' && baked) {
+    if (baked.startsWith('http')) return baked;
+    return withBasePath(baked);
+  }
+  return null;
+}
+
 export async function fetchOgImage(url: string): Promise<string | null> {
   try {
     // Build-time pre-fetched OG images (baked into the bundle). This works
     // in static deploys (GitHub Pages) where there's no server-side preview
     // API and browser-side fetches would be rate-limited.
-    const baked = bakedOgImages[url];
-    if (typeof baked === 'string' && baked) {
-      // Locally downloaded thumbnails (e.g. "og/<hash>.webp") are served
-      // from the same origin; resolve them through the configured base path.
-      // Remote fallback URLs (http...) are returned as-is.
-      if (baked.startsWith('http')) return baked;
-      return withBasePath(baked);
-    }
-    if (baked === null) return null; // known miss at build time
+    const cached = getCachedOgImage(url);
+    if (cached) return cached;
+    if (bakedOgImages[url] === null) return null; // known miss at build time
 
     const rawBase = (import.meta as any)?.env?.VITE_PREVIEW_API_BASE as string | undefined;
     // In dev, default to the same-origin /api/link-preview middleware exposed
