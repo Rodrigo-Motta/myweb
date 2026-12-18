@@ -27,12 +27,10 @@ function ogImagesPlugin() {
     },
     load(id: string) {
       if (id !== resolvedId) return null;
-      // In dev, there's no manifest (it's gitignored/generated at build).
-      // Return an empty map so the client falls back to the live
-      // /api/link-preview middleware.
-      if (command !== "build") return `export default {};`;
       if (!fs.existsSync(MANIFEST_PATH)) {
-        console.warn("[og-images] Manifest not found — run `npm run prebuild`. Returning empty map.");
+        if (command === "build") {
+          console.warn("[og-images] Manifest not found — run `npm run prebuild`. Returning empty map.");
+        }
         return `export default {};`;
       }
       const json = fs.readFileSync(MANIFEST_PATH, "utf8");

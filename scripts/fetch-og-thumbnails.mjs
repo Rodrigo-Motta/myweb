@@ -153,33 +153,62 @@ async function withPool(items, limit, worker) {
 
 async function main() {
   fs.mkdirSync(OUT_DIR, { recursive: true });
-  // Clear stale thumbnails
-  for (const f of fs.readdirSync(OUT_DIR)) fs.unlinkSync(path.join(OUT_DIR, f));
+
+  // Load existing manifest so already-downloaded thumbnails (e.g. from sites
+  // like Medium that block CI runners with Cloudflare) are preserved.
+  let existingManifest = {};
+  if (fs.existsSync(MANIFEST)) {
+    try {
+      existingManifest = JSON.parse(fs.readFileSync(MANIFEST, 'utf8'));
+    } catch {
+      existingManifest = {};
+    }
+  }
 
   const urls = readBlogUrls();
-  console.log(`[og-thumbnails] Processing ${urls.length} posts (concurrency 6)...`);
-
   const manifest = {};
-  await withPool(urls, 6, async (postUrl) => {
-    try {
-      const imgUrl = await fetchOgImageUrl(postUrl);
-      if (!imgUrl) {
-        console.log(`[og-thumbnails] MISS og-url  <- ${postUrl.slice(0, 70)}`);
-        return;
-      }
-      try {
-        const local = await downloadImage(imgUrl);
-        manifest[postUrl] = local;
-        console.log(`[og-thumbnails] downloaded  <- ${postUrl.slice(0, 70)}`);
-      } catch (e) {
-        // Keep remote URL as a fallback so the client can still render it.
-        manifest[postUrl] = imgUrl;
-        console.log(`[og-thumbnails] remote-fb  <- ${postUrl.slice(0, 70)} (${e.message})`);
-      }
-    } catch (e) {
-      console.log(`[og-thumbnails] FAIL        <- ${postUrl.slice(0, 70)} (${e.message})`);
+  const missingUrls = [];
+
+  for (const postUrl of urls) {
+    const cached = existingManifest[postUrl];
+    if (
+      typeof cached === 'string' &&
+      cached &&
+      !cached.startsWith('http') &&
+      fs.existsSync(path.join(ROOT, 'public', cached))
+    ) {
+      manifest[postUrl] = cached;
+    } else {
+      missingUrls.push(postUrl);
     }
-  });
+  }
+
+  if (missingUrls.length === 0) {
+    console.log(`[og-thumbnails] All ${urls.length} thumbnails already cached locally. Skipping network fetch.`);
+  } else {
+    console.log(`[og-thumbnails] ${Object.keys(manifest).length} cached, fetching ${missingUrls.length} missing posts...`);
+
+    await withPool(missingUrls, 6, async (postUrl) => {
+      try {
+        const imgUrl = await fetchOgImageUrl(postUrl);
+        if (!imgUrl) {
+          console.log(`[og-thumbnails] MISS og-url  <- ${postUrl.slice(0, 70)}`);
+          return;
+        }
+        try {
+          const local = await downloadImage(imgUrl);
+          manifest[postUrl] = local;
+          console.log(`[og-thumbnails] downloaded  <- ${postUrl.slice(0, 70)}`);
+        } catch (e) {
+          // Keep remote URL as a fallback so the client can still render it.
+          manifest[postUrl] = imgUrl;
+          console.log(`[og-thumbnails] remote-fb  <- ${postUrl.slice(0, 70)} (${e.message})`);
+        }
+      } catch (e) {
+        console.log(`[og-thumbnails] FAIL        <- ${postUrl.slice(0, 70)} (${e.message})`);
+      }
+    });
+  }
 
   fs.mkdirSync(path.dirname(MANIFEST), { recursive: true });
   fs.writeFileSync(MANIFEST, JSON.stringify(manifest, null, 2));

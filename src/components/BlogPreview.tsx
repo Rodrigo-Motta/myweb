@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
 import { useEffect, useState } from 'react';
 import { ArrowRight, ArrowUpRight } from 'lucide-react';
-import { fetchOgImage } from '@/utils/fetchOg';
+import { fetchOgImage, getCachedOgImage } from '@/utils/fetchOg';
 
 const FALLBACK_PLACEHOLDER =
   'data:image/svg+xml,' +
@@ -10,17 +10,11 @@ const FALLBACK_PLACEHOLDER =
   );
 
 const buildThumbnail = (url: string) => {
-  try {
-    return {
-      primary: `https://v1.screenshot.11ty.dev/${encodeURIComponent(url)}/opengraph/`,
-      fallback: FALLBACK_PLACEHOLDER,
-    };
-  } catch {
-    return {
-      primary: FALLBACK_PLACEHOLDER,
-      fallback: FALLBACK_PLACEHOLDER,
-    };
-  }
+  const cached = getCachedOgImage(url);
+  return {
+    primary: cached || FALLBACK_PLACEHOLDER,
+    fallback: FALLBACK_PLACEHOLDER,
+  };
 };
 
 const BlogPreview = () => {
