@@ -28,18 +28,20 @@ const Hero = () => {
   return (
     <section className="pt-24 md:pt-28 pb-10 md:pb-12 px-6 md:px-8 animate-fade-up">
       <div className="max-w-5xl mx-auto">
-        <div className="grid md:grid-cols-12 gap-8 md:gap-12 items-start">
-          {/* Left column - Portrait, Identity & Links */}
-          <div className="md:col-span-5 text-center md:text-left">
-            <div className="inline-block mb-4">
-              <img
-                src={withBasePath('eu.png')}
-                alt="Portrait of Rodrigo da Motta Cabral-Carvalho"
-                className="w-24 h-24 md:w-28 md:h-28 rounded-full object-cover ring-1 ring-border ring-offset-4 ring-offset-paper shadow-sm"
-              />
-            </div>
+        {/* Prominent Full-Frame Hero Photo */}
+        <div className="max-w-2xl mx-auto mb-8 md:mb-10 p-1.5 rounded-xl border border-border/90 bg-surface shadow-[0_10px_32px_-16px_rgba(26,25,23,0.16)]">
+          <img
+            src={withBasePath('me.webp')}
+            alt="Portrait of Rodrigo da Motta Cabral-Carvalho in front of a chalkboard with physics and machine learning equations"
+            className="w-full h-auto block rounded-lg"
+          />
+        </div>
 
-            <h1 className="font-serif text-xl md:text-[26px] font-medium text-ink leading-[1.2] mb-2">
+        {/* Identity & Editorial Bio below the photo */}
+        <div className="grid md:grid-cols-12 gap-8 md:gap-12 items-start pt-2 border-t border-border/70">
+          {/* Left column - Name, Role, Education & Links */}
+          <div className="md:col-span-5 pt-5">
+            <h1 className="font-serif text-2xl md:text-[28px] font-medium text-ink leading-[1.18] mb-2">
               Rodrigo da Motta Cabral-Carvalho
             </h1>
 
@@ -53,7 +55,7 @@ const Hero = () => {
             </div>
 
             {/* Minimalist Icon & CV Links */}
-            <div className="flex flex-wrap items-center justify-center md:justify-start gap-2">
+            <div className="flex flex-wrap items-center gap-2">
               {socials.map(({ label, href, icon: Icon }) => (
                 <a
                   key={label}
@@ -80,12 +82,12 @@ const Hero = () => {
           </div>
 
           {/* Right column - Editorial Bio */}
-          <div className="md:col-span-7 md:pt-1">
+          <div className="md:col-span-7 md:pt-5">
             <p className="text-[11px] font-medium uppercase tracking-[0.14em] text-ink-faint mb-3">
               AI · Complex Systems · Neuroscience
             </p>
 
-            <div className="space-y-3.5 font-serif text-[17px] md:text-[19px] text-ink-muted leading-[1.62]">
+            <div className="space-y-3.5 font-serif text-[17px] md:text-[18.5px] text-ink-muted leading-[1.62]">
               <p className="text-ink">
                 I work at the intersection of artificial intelligence and complex systems—mainly neuroscience and finance—bridging fundamental research and product development.
               </p>
