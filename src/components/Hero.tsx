@@ -89,7 +89,7 @@ const Hero = () => {
 
             <div className="space-y-3.5 font-serif text-[17px] md:text-[18.5px] text-ink-muted leading-[1.62]">
               <p className="text-ink">
-                I work at the intersection of artificial intelligence and complex systems—mainly neuroscience and finance—bridging fundamental research and product development.
+                Using my involuntary autopoiesis ability to research on complex systems, AI, economy and neuroscience.
               </p>
               <p className="text-[15px] md:text-[16px] leading-[1.68]">
                 My work has been published in <span className="text-ink">ICLR</span>,{' '}
