@@ -35,24 +35,28 @@ const About = () => {
             </a>
           </header>
 
-          {/* Editorial Bio */}
-          <div className="max-w-3xl space-y-5 font-serif text-[17px] md:text-[18px] text-ink-muted leading-[1.78]">
-            <p className="text-ink">
-              Welcome to my digital space where I share my work, thoughts, and creative journey. Here you can find a brief timeline and some pieces of information about me.
-            </p>
-            <p>
-              When I figured out that astrophysics was not quite for me, I was absolutely captivated by the world of complex systems, computers, data, and probability. From that moment on, my mind became absorbed by challenging questions: how can intelligence emerge from simple rules? Can we model consciousness? How do networks and algorithms shape our understanding of reality?
-            </p>
-            <p>
-              I'm currently doing work on representation learning of clients for financial foundation models and post-training for downstream tasks at CloudWalk. Moreover, I've been investigating collective behavior and complex systems, spanning brain dynamics to AI agentic systems. My work bridges academic research in brain and mind studies with practical applications of data science in industry.
-            </p>
-            <p>
-              One of my recent projects explores marketplaces as computational laboratories: agents act as merchants and the network structure is endogenous and time-varying (links form and dissolve as a consequence of interaction outcomes).
-            </p>
-          </div>
+          {/* Intro */}
+          <p className="max-w-3xl font-serif text-[17px] md:text-[18px] text-ink leading-[1.78]">
+            Welcome to my digital space where I share my work, thoughts, and creative journey. Here you can find a brief timeline and some pieces of information about me.
+          </p>
 
           {/* Interactive Minimalist Trajectory */}
           <Trajectory />
+
+          {/* Editorial Bio */}
+          <section className="mt-14 pt-12 border-t border-border/80">
+            <div className="max-w-3xl space-y-5 font-serif text-[17px] md:text-[18px] text-ink-muted leading-[1.78]">
+              <p>
+                When I figured out that astrophysics was not quite for me, I was absolutely captivated by the world of complex systems, computers, data, and probability. From that moment on, my mind became absorbed by challenging questions: how can intelligence emerge from simple rules? Can we model consciousness? How do networks and algorithms shape our understanding of reality?
+              </p>
+              <p>
+                I'm currently doing work on representation learning of clients for financial foundation models and post-training for downstream tasks at CloudWalk. Moreover, I've been investigating collective behavior and complex systems, spanning brain dynamics to AI agentic systems. My work bridges academic research in brain and mind studies with practical applications of data science in industry.
+              </p>
+              <p>
+                One of my recent projects explores marketplaces as computational laboratories: agents act as merchants and the network structure is endogenous and time-varying (links form and dissolve as a consequence of interaction outcomes).
+              </p>
+            </div>
+          </section>
 
           {/* Community section */}
           <section className="mt-14 pt-12 border-t border-border/80 grid md:grid-cols-12 gap-8 items-start">

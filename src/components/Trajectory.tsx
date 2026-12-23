@@ -178,7 +178,7 @@ const Trajectory = () => {
   const [pinnedId, setPinnedId] = useState<string | null>(null);
 
   return (
-    <section className="mt-14 pt-10 border-t border-ink/15" aria-label="Trajectory">
+    <section className="mt-10" aria-label="Trajectory">
       <div className="flex items-baseline justify-between pb-2.5 border-b border-ink/15 mb-2">
         <h2 className="font-serif text-2xl font-medium text-ink">
           Trajectory
